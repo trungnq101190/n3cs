@@ -9,10 +9,15 @@
 <body>
 <p id="m">Đang tải bản mới nhất…</p>
 <script>
-// File này không bao giờ cần sửa. Nội dung thật nằm ở app.html và luôn được tải mới, bỏ qua cache.
-fetch("app.html?t="+Date.now(),{cache:"no-store"})
+// File này không cần sửa. Trang thật là app.html (+ css/, js/, data/), luôn được tải mới, bỏ qua cache:
+// app.html lấy bằng no-store, còn link tới css/ và js/ được gắn ?t= để GitHub Pages không trả bản cũ.
+var t0=Date.now();
+fetch("app.html?t="+t0,{cache:"no-store"})
   .then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
-  .then(function(t){document.open();document.write(t);document.close();})
+  .then(function(t){
+    t=t.replace(/(src|href)="((?:css|js)\/[^"?]+)"/g,'$1="$2?t='+t0+'"');
+    document.open();document.write(t);document.close();
+  })
   .catch(function(){document.getElementById("m").textContent="Không tải được trang. Kiểm tra kết nối mạng rồi mở lại.";});
 </script>
 </body>

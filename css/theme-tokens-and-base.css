@@ -1,0 +1,33 @@
+:root{
+  /* Bố cục: thanh chọn đề + phần thi ở trên, cột số câu dính bên trái, thẻ câu hỏi một cột bên phải */
+  --bg:#f3f5f8; --surface:#ffffff; --sunken:#e9edf3; --ink:#18212f; --muted:#5b6778; --line:#d5dbe5;
+  --accent:#1f5fbf; --accent-soft:#e3ecfb;
+  --ok:#17794a; --ok-soft:#e0f3e8; --bad:#b93434; --bad-soft:#fbe6e4; --warn:#8a5a00; --warn-soft:#fbf0d4;
+  --n2:#7a3fb0; --n2-soft:#f0e6fa;
+  --font:"Be Vietnam Pro","Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ja:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#12161d; --surface:#1b212b; --sunken:#252d39; --ink:#e8ecf2; --muted:#9aa6b7; --line:#343e4d;
+    --accent:#7fb0ff; --accent-soft:#1e3154;
+    --ok:#62cf96; --ok-soft:#173a29; --bad:#ff8f86; --bad-soft:#4a2020; --warn:#f0c15c; --warn-soft:#3f3212;
+    --n2:#c9a0f2; --n2-soft:#35254a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12161d; --surface:#1b212b; --sunken:#252d39; --ink:#e8ecf2; --muted:#9aa6b7; --line:#343e4d;
+  --accent:#7fb0ff; --accent-soft:#1e3154;
+  --ok:#62cf96; --ok-soft:#173a29; --bad:#ff8f86; --bad-soft:#4a2020; --warn:#f0c15c; --warn-soft:#3f3212;
+  --n2:#c9a0f2; --n2-soft:#35254a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--font)}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ja{font-family:var(--ja)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
